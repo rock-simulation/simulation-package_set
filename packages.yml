@@ -224,9 +224,13 @@ packages:
       output_dir: build
 
   # ODE 0.12 from the release tarball (patches: source.yml). It is the source
-  # fallback for the external/ode OS dependency.
+  # fallback for the external/ode OS dependency. Not in the default selection:
+  # nothing depends on it (simulation/mars/sim uses simulation/ode-16), and
+  # both install into the same prefix, so building it with ode-16 replaces
+  # ODE 0.16. Built only when a package depends on it or a layout lists it.
   - name: simulation/ode
     type: autotools
+    default: false
     depends_on: [libtool]
     provides: [pkgconfig/ode]
     replaces_osdeps: [external/ode]
